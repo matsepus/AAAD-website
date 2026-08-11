@@ -76,6 +76,7 @@ function makeSuggestionCard(data) {
     console.log("Creating suggestion card for:", data);
     const card = document.createElement('div');
     card.className = 'suggestionCard';
+    card.addEventListener("click", markCard());
     const albumImage = document.createElement('img');
     albumImage.className = 'suggestionArt';
     albumImage.src = data.albumLink;
@@ -103,3 +104,7 @@ function makeSuggestionCard(data) {
 }
 
 fetchSuggestionCards();
+
+function markCard(){
+    console.log("Card Marked!");
+}
