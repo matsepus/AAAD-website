@@ -75,8 +75,9 @@ const suggestionContainer = document.getElementById('suggestionCont');
 function makeSuggestionCard(data) {
     console.log("Creating suggestion card for:", data);
     const card = document.createElement('div');
+    card.id = data;
     card.className = 'suggestionCard';
-    card.addEventListener("click", () => markCard(card));
+    card.addEventListener("click", () => markCard(data));
     const albumImage = document.createElement('img');
     albumImage.className = 'suggestionArt';
     albumImage.src = data.albumLink;
@@ -106,6 +107,9 @@ function makeSuggestionCard(data) {
 fetchSuggestionCards();
 
 
-function markCard(card){
-    console.log(card + "Marked!");
+function markCard(data){
+    const temp = document.getElementById(data);
+    console.log(data + "Marked!");
+    temp.className = "markedCard";
+
 }

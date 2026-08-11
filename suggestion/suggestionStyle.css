@@ -98,6 +98,10 @@
     box-shadow: 0.5rem 0.5rem 1rem var(--blue-accent);
     border-radius: 1rem;
 }
+.markedCard{
+    background-color: var(--blue-accent);
+}
+
 .suggestionArt{
     width: 100%;
     height: 100%;
