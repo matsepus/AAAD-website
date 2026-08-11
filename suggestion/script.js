@@ -105,6 +105,9 @@ function makeSuggestionCard(data) {
 
 fetchSuggestionCards();
 
+let val = 0;
+
 function markCard(){
-    console.log("Card Marked!");
+    val += 1;
+    console.log("Card Marked!" + val);
 }
