@@ -111,4 +111,5 @@ function markCard(id){
     const temp = document.getElementById(id);
     console.log(id + " Marked!");
     temp.classList.add("markedCard");
+    console.log(temp.classList.entries());
 }
