@@ -109,7 +109,6 @@ fetchSuggestionCards();
 
 function markCard(id){
     const temp = document.getElementById(id);
-    console.log(id + "Marked!");
-    temp.className = "markedCard";
-
+    console.log(id + " Marked!");
+    temp.classList.add = "markedCard";
 }
