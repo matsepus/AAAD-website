@@ -147,6 +147,9 @@ async function fetchAlbumCards(sortBy) {
     return;
   }
 
+  const albumParent = document.getElementById('albumCont');
+  albumParent.innerHTML = ''; // Clear existing cards
+
   try {
     console.log("Fetching album cards sorted by:", sortBy);
     const q = query(
@@ -186,11 +189,16 @@ function makeAlbumCards(data) {
   reviewText.className = 'reviewText';
   reviewText.textContent = data.review;
 
+  const rating = document.createElement('div');
+  rating.className = 'rating';
+  rating.textContent = `Rating: ${data.rating}/100`;
+
   albumParent.appendChild(albumCard);
   albumCard.appendChild(albumArt);
   albumCard.appendChild(albumName);
   albumCard.appendChild(artistName);
   albumCard.appendChild(reviewText);
+  albumCard.appendChild(rating);
 }
 
 
