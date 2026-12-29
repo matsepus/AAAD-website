@@ -183,7 +183,7 @@ async function fetchAlbumCards() {
   try {
     const q = query(
       collection(db, currentUserCred.user.email + " - albumCards"),
-      orderBy("timestamp", "desc") // nyeste først
+      orderBy("rating", "desc") // nyeste først, tilbake til timestamp hvis du vil sortere etter dato   MÅ HUSKES
     );
 
     const querySnapshot = await getDocs(q);
