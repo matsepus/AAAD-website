@@ -84,7 +84,7 @@ onAuthStateChanged(auth, (user) => {
     console.log("Logged in:", user.email);
     currentUserCred = { user };
     toggleLoginPopup("none");
-    fetchAlbumCards();
+    fetchAlbumCards("timestamp");
   } else {
     toggleLoginPopup("flex");
     console.log("No user logged in");
@@ -93,6 +93,7 @@ onAuthStateChanged(auth, (user) => {
 
 const daysNumber = document.getElementById("daysNumber");
 const reviewNumber = document.getElementById("reviewNumber");
+var sortBySelect = document.getElementById("sortBySelect");
 
 const startDate = new Date("2026-01-01");
 const today = new Date();
@@ -112,6 +113,25 @@ const artnI =document.getElementById('artistNameInput');
 const coverI = document.getElementById('coverURLInput');
 const revI = document.getElementById('reviewInput');
 const linkI = document.getElementById('linkInput');
+
+sortBySelect.addEventListener("change", () => {
+  const selectedOption = sortBySelect.value;
+  console.log("Selected option:", selectedOption);
+  switch (selectedOption) {
+    case "Newest":
+      fetchAlbumCards("timestamp");
+      break;
+    case "Rating":
+      fetchAlbumCards("rating");
+      break;
+    case "Album Name":
+      fetchAlbumCards("albumName");
+      break;
+    case "Artist Name":
+      fetchAlbumCards("artistName");
+      break;
+  }
+});
 
 //Preview cover image functionality
 const preview = document.getElementById('preview');
@@ -173,7 +193,7 @@ async function sendInput() {
   }
 }
 
-async function fetchAlbumCards() {
+async function fetchAlbumCards(sortBy) {
   if (!currentUserCred || !currentUserCred.user) {
     console.log("User not ready yet");
     return;
@@ -182,7 +202,7 @@ async function fetchAlbumCards() {
   try {
     const q = query(
       collection(db, "prump@prump.com - albumCards"),
-      orderBy("timestamp", "desc") // nyeste først
+      orderBy(sortBy, "desc")
     );
 
     const querySnapshot = await getDocs(q);
