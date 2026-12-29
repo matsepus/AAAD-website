@@ -248,39 +248,3 @@ reviews.forEach(review => {
   });
 });
 }
-
-
-
-
-
-
-
-async function convertRatings() {
-  const snapshot = await getDocs(
-    collection(db, "prump@prump.com - albumCards")
-  );
-
-  const batch = writeBatch(db);
-  let converted = 0;
-
-  snapshot.forEach((document) => {
-    const data = document.data();
-
-    if (typeof data.rating === "string") {
-      const numericRating = Number(data.rating);
-
-      if (!Number.isNaN(numericRating)) {
-        batch.update(document.ref, {
-          rating: numericRating
-        });
-        converted++;
-      }
-    }
-  });
-
-  await batch.commit();
-
-  console.log(`Konverterte ${converted} ratings.`);
-}
-
-convertRatings();
