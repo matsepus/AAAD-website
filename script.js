@@ -257,7 +257,7 @@ reviews.forEach(review => {
 
 async function convertRatings() {
   const snapshot = await getDocs(
-    collection(db, "test@prump.com - albumCards")
+    collection(db, "prump@prump.com - albumCards")
   );
 
   const batch = writeBatch(db);
