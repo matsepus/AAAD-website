@@ -133,12 +133,6 @@ sortBySelect.addEventListener("change", () => {
   }
 });
 
-//Preview cover image functionality
-const preview = document.getElementById('preview');
-coverI.addEventListener('input', () => {
-    preview.src = coverI.value;
-    preview.style.visibility = 'visible';
-});
 
 // Auto-resize textarea
 function autoSize(el){
@@ -147,51 +141,7 @@ function autoSize(el){
     el.style.height = (el.scrollHeight / fs)+"rem";
 }
 
-// Handle input button click
-const inbtn = document.getElementById('inputBtn');
-if (inbtn) {
-  inbtn.addEventListener("click", async () => {
-    console.log("Button clicked");
-    await sendInput();
-  });
-} else {
-  console.error("Button not found!");
-}
 
-const addEntryOverlay = document.getElementById("addEntryOverlay");
-const addEntry = document.getElementById("addEntry");
-const closeAddEntry = document.getElementById("closeAddEntryBtn");
-
-addEntry.addEventListener("click", () => {
-  console.log("Opening popup");
-  addEntryOverlay.style.display = "flex";
-  sideMenu.classList.toggle("expanded");
-});
-closeAddEntry.addEventListener("click", () => {
-  console.log("Opening popup");
-  addEntryOverlay.style.display = "none";
-  sideMenu.classList.toggle("expanded");
-});
-
-
-async function sendInput() {
-  addEntryOverlay.style.display = "none";
-  console.log("Sending input to Firestore...");
-  try {
-    const docRef = await addDoc(collection(db, currentUserCred.user.email + " - albumCards"), {
-      albumName: alnI.value,
-      artistName: artnI.value,
-      coverURL: coverI.value,
-      review: revI.value,
-      link: linkI.value,
-      timestamp: new Date()
-    });
-    console.log("Document written with ID: ", docRef.id);
-  }
-  catch (e) {
-    console.error("Error adding document: ", e);
-  }
-}
 
 async function fetchAlbumCards(sortBy) {
   if (!currentUserCred || !currentUserCred.user) {
