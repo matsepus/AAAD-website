@@ -8,8 +8,8 @@
     z-index: 10;
 
     display: grid;
-    grid-template-areas: "daysNumber project_2026Header reviewNumber";
-    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-areas: "daysNumber project_2026Header reviewNumber sortByDiv";
+    grid-template-columns: 1fr 2fr 1fr 1fr;
 }
 
 #daysNumber {
