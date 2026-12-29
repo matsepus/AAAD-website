@@ -164,7 +164,7 @@ async function sendInput() {
       artistName: artnI.value,
       rating: ratingValue.innerHTML,
       coverURL: coverI.value,
-      review: revI.value,
+      review: Number(revI.value),
       timestamp: new Date() // evt. bare dato hvis du vil
     });
     console.log("Document written with custom ID:", customId);
@@ -248,3 +248,39 @@ reviews.forEach(review => {
   });
 });
 }
+
+
+
+
+
+
+
+async function convertRatings() {
+  const snapshot = await getDocs(
+    collection(db, "test@prump.com - albumCards")
+  );
+
+  const batch = writeBatch(db);
+  let converted = 0;
+
+  snapshot.forEach((document) => {
+    const data = document.data();
+
+    if (typeof data.rating === "string") {
+      const numericRating = Number(data.rating);
+
+      if (!Number.isNaN(numericRating)) {
+        batch.update(document.ref, {
+          rating: numericRating
+        });
+        converted++;
+      }
+    }
+  });
+
+  await batch.commit();
+
+  console.log(`Konverterte ${converted} ratings.`);
+}
+
+convertRatings();
