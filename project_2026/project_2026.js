@@ -121,7 +121,6 @@ sortBySelect.addEventListener("change", () => {
       break;
     case "rating":
       fetchAlbumCards("rating");
-      console.log("Sorting by rating");
       break;
     case "albumName":
       fetchAlbumCards("albumName");
@@ -149,6 +148,7 @@ async function fetchAlbumCards(sortBy) {
   }
 
   try {
+    console.log("Fetching album cards sorted by:", sortBy);
     const q = query(
       collection(db, "prump@prump.com - albumCards"),
       orderBy(sortBy, "desc")
