@@ -21,8 +21,6 @@ const analytics = getAnalytics(app);
 const db = getFirestore(app); // Firestore instance
 
 
-
-
 const auth = getAuth();
 const backCover = document.getElementById("backCover");
 const loginPopup = document.getElementById("loginPopup");
@@ -118,16 +116,17 @@ sortBySelect.addEventListener("change", () => {
   const selectedOption = sortBySelect.value;
   console.log("Selected option:", selectedOption);
   switch (selectedOption) {
-    case "Newest":
+    case "timestamp":
       fetchAlbumCards("timestamp");
       break;
-    case "Rating":
+    case "rating":
       fetchAlbumCards("rating");
+      console.log("Sorting by rating");
       break;
-    case "Album Name":
+    case "albumName":
       fetchAlbumCards("albumName");
       break;
-    case "Artist Name":
+    case "artistName":
       fetchAlbumCards("artistName");
       break;
   }
