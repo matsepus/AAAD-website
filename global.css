@@ -196,6 +196,13 @@ body{
     border: var(--secondary-text-color) 0.2rem solid;
 }
 
+.albumName, .artistName {
+    max-width: 90%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
 .reviewText {
     width: 75%;
     background: var(--blue-accent);
