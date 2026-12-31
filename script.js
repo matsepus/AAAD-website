@@ -164,7 +164,7 @@ async function sendInput() {
       artistName: artnI.value,
       rating: ratingValue.innerHTML,
       coverURL: coverI.value,
-      review: Number(revI.value),
+      review: revI.value,
       timestamp: new Date() // evt. bare dato hvis du vil
     });
     console.log("Document written with custom ID:", customId);
