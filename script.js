@@ -162,7 +162,7 @@ async function sendInput() {
     await setDoc(docRef, {
       albumName: alnI.value,
       artistName: artnI.value,
-      rating: ratingValue.innerHTML,
+      rating: Number(ratingValue.innerHTML),
       coverURL: coverI.value,
       review: revI.value,
       timestamp: new Date() // evt. bare dato hvis du vil
